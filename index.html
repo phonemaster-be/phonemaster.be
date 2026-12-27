@@ -43,6 +43,7 @@
     <h2>Demander un devis</h2>
     <form id="f">
       <label>Modèle de l’appareil<input id="modele" required placeholder="Ex. iPhone 13, Galaxy S22, PS5"></label>
+      <label>Nom et prénom<input id="nom" required placeholder="Ex. Jean Dupont"></label>
       <label>Service
         <select id="panne"><option>Réparation de téléphone</option><option>Nettoyage de PlayStation</option></select>
       </label>
@@ -64,8 +65,8 @@
 document.getElementById('f').addEventListener('submit', e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value;
-  const sujet = 'Devis ' + v('panne') + ' – ' + v('modele');
-  const corps = 'Modèle : ' + v('modele') + '\nService : ' + v('panne') + '\nDétails : ' + v('details');
+  const sujet = 'Devis ' + v('panne') + ' – ' + v('modele') + ' – ' + v('nom');
+  const corps = 'Nom et prénom : ' + v('nom') + '\nModèle : ' + v('modele') + '\nService : ' + v('panne') + '\nDétails : ' + v('details');
   location.href = 'mailto:phonemaster.be@gmail.com?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
 });
 </script>
