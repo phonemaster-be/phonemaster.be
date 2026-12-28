@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -11,6 +10,16 @@
 
 <meta name="geo.region" content="BE-WHT">
 <meta name="geo.placename" content="Mouscron">
+
+<link rel="canonical" href="https://phonemaster-be.github.io/phonemaster.be/">
+<link rel="icon" href="images/logo.png">
+
+<!-- Aperçu quand le lien est partagé -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHONE MASTER Mouscron">
+<meta property="og:description" content="Réparation de téléphones et nettoyage de PlayStation, sur rendez-vous.">
+<meta property="og:url" content="https://phonemaster-be.github.io/phonemaster.be/">
+<meta property="og:image" content="https://phonemaster-be.github.io/phonemaster.be/images/logo.png">
 
 <link rel="stylesheet" href="style.css">
 
@@ -77,7 +86,7 @@
       </span>
     </nav>
 
-    <h1>PHONE MASTER – Réparation de téléphones à Mouscron</h1>
+    <h1>Réparation de téléphones à Mouscron</h1>
 
     <p>Votre téléphone mérite une deuxième vie.</p>
 
@@ -95,21 +104,25 @@
 
   <!-- SERVICES -->
   <section id="services">
-
     <h2>Nos services</h2>
-
     <dl>
-      <div>
-        <dt>Réparation de téléphone</dt>
-        <dd>Écran, batterie, connecteur de charge, caméra et diagnostic.</dd>
-      </div>
-
-      <div>
-        <dt>Nettoyage de PlayStation</dt>
-        <dd>Dépoussiérage et entretien de votre console.</dd>
-      </div>
+      <div><dt>Écran</dt><dd>Remplacement d’un écran cassé ou défaillant.</dd></div>
+      <div><dt>Batterie</dt><dd>Remplacement d’une batterie usée.</dd></div>
+      <div><dt>Connecteur de charge</dt><dd>Téléphone qui ne charge plus ou charge mal.</dd></div>
+      <div><dt>Caméra</dt><dd>Photos floues, caméra cassée ou bloquée.</dd></div>
+      <div><dt>Diagnostic</dt><dd>Recherche de la cause de la panne.</dd></div>
+      <div><dt>Nettoyage de PlayStation</dt><dd>Dépoussiérage et entretien de votre console.</dd></div>
     </dl>
+  </section>
 
+  <!-- COMMENT ÇA MARCHE -->
+  <section>
+    <h2>Comment ça se passe</h2>
+    <ol>
+      <li>Vous décrivez la panne dans le formulaire.</li>
+      <li>Vous recevez un devis par e-mail.</li>
+      <li>Nous convenons d’un rendez-vous.</li>
+    </ol>
   </section>
 
   <!-- HORAIRES -->
@@ -162,45 +175,9 @@
 
   <!-- TARIFS -->
   <section id="tarifs">
-
     <h2>Tarifs</h2>
-
-    <table>
-      <tr>
-        <th scope="row">Remplacement d’écran</th>
-        <td>Sur devis</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Remplacement de batterie</th>
-        <td>Sur devis</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Connecteur de charge</th>
-        <td>Sur devis</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Caméra</th>
-        <td>Sur devis</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Diagnostic</th>
-        <td>Sur devis</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Nettoyage de PlayStation</th>
-        <td>Sur devis</td>
-      </tr>
-    </table>
-
-    <p class="note">
-      Prix TVA de 21 % comprise. Le montant dépend du modèle.
-    </p>
-
+    <p>Toutes nos prestations sont sur devis, car le prix dépend du modèle.
+    Les prix annoncés comprennent la TVA de 21 %.</p>
   </section>
 
   <!-- DEVIS -->
@@ -223,17 +200,28 @@
       <label>
         Service
         <select id="panne">
-          <option>Réparation de téléphone</option>
+          <option>Remplacement d’écran</option>
+          <option>Remplacement de batterie</option>
+          <option>Connecteur de charge</option>
+          <option>Caméra</option>
+          <option>Diagnostic</option>
           <option>Nettoyage de PlayStation</option>
         </select>
       </label>
 
       <label>
         Détails
-        <textarea id="details" rows="4"></textarea>
+        <textarea id="details" rows="4" placeholder="Ex. écran fissuré après une chute"></textarea>
+      </label>
+
+      <label>
+        Moment souhaité pour le rendez-vous (facultatif)
+        <input id="moment" placeholder="Ex. mercredi vers 15h">
       </label>
 
       <button class="btn">Préparer l’e-mail</button>
+      <button class="btn" type="button" id="copier">Copier le message</button>
+      <p id="etat" role="status"></p>
 
       <small>
         Votre application e-mail s’ouvre avec le message prêt.
@@ -252,7 +240,8 @@
 
   <div class="in">
 
-    <p>PHONE MASTER · Mouscron · phonemaster.be@gmail.com</p>
+    <p>PHONE MASTER, Mouscron<br>
+    <a href="mailto:phonemaster.be@gmail.com">phonemaster.be@gmail.com</a></p>
 
     <!--<p>N° d’entreprise (BCE) : [à compléter] · TVA : BE [à compléter]</p>-->
 
@@ -262,29 +251,44 @@
 
 <!-- SCRIPT FORMULAIRE -->
 <script>
+const form = document.getElementById('f');
+const v = id => document.getElementById(id).value.trim();
 
-document.getElementById('f').addEventListener('submit', e => {
-
-  e.preventDefault();
-
-  const v = id => document.getElementById(id).value;
-
-  const sujet = 'Devis ' + v('panne') + ' – ' + v('modele') + ' – ' + v('nom');
-
-  const corps =
-    'Nom et prénom : ' + v('nom') +
+function message() {
+  return 'Nom et prénom : ' + v('nom') +
     '\nModèle : ' + v('modele') +
     '\nService : ' + v('panne') +
-    '\nDétails : ' + v('details');
+    '\nDétails : ' + v('details') +
+    '\nRendez-vous souhaité : ' + v('moment');
+}
 
-  location.href =
-    'mailto:phonemaster.be@gmail.com?subject=' +
-    encodeURIComponent(sujet) +
-    '&body=' +
-    encodeURIComponent(corps);
-
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const sujet = 'Devis ' + v('panne') + ' – ' + v('modele') + ' – ' + v('nom');
+  location.href = 'mailto:phonemaster.be@gmail.com?subject=' +
+    encodeURIComponent(sujet) + '&body=' + encodeURIComponent(message());
 });
 
+// Pour ceux qui n'ont pas d'application e-mail configurée
+document.getElementById('copier').addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  const etat = document.getElementById('etat');
+  try {
+    await navigator.clipboard.writeText(message());
+    etat.textContent = 'Message copié. Collez-le dans un e-mail à phonemaster.be@gmail.com.';
+  } catch {
+    etat.textContent = 'La copie a échoué. Écrivez-nous à phonemaster.be@gmail.com.';
+  }
+});
+
+// Met le jour actuel en évidence (heure belge)
+const jour = new Intl.DateTimeFormat('fr-BE', { weekday: 'long', timeZone: 'Europe/Brussels' }).format(new Date());
+document.querySelectorAll('#horaires dt').forEach(dt => {
+  if (dt.textContent.toLowerCase() === jour) {
+    dt.parentElement.classList.add('aujourdhui');
+    dt.textContent += ' (aujourd’hui)';
+  }
+});
 </script>
 
 </body>
