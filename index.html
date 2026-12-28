@@ -32,6 +32,8 @@
   "description": "Réparation de téléphones et nettoyage de PlayStation à Mouscron, Belgique. Sur rendez-vous uniquement.",
   "url": "https://phonemaster-be.github.io/phonemaster.be/",
   "email": "phonemaster.be@gmail.com",
+  "telephone": "+32493306461",
+  "sameAs": ["https://www.instagram.com/phonemaster.be/"],
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Mouscron",
@@ -92,10 +94,12 @@
 
     <p>
       Réparation de téléphones et nettoyage de PlayStation à Mouscron.
-      Décrivez votre demande et recevez une réponse par e-mail.
+      Décrivez votre demande par WhatsApp ou par e-mail.
     </p>
 
     <a class="btn" href="#devis">Demander un devis</a>
+    <a class="btn whatsapp" href="https://wa.me/32493306461?text=Bonjour%20PHONE%20MASTER%2C%20j%27ai%20besoin%20d%27une%20r%C3%A9paration.%20Mod%C3%A8le%20de%20l%27appareil%20%3A%20" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+    <a class="btn" href="https://www.instagram.com/phonemaster.be/" target="_blank" rel="noopener">Instagram</a>
 
   </div>
 </header>
@@ -120,7 +124,7 @@
     <h2>Comment ça se passe</h2>
     <ol>
       <li>Vous décrivez la panne dans le formulaire.</li>
-      <li>Vous recevez un devis par e-mail.</li>
+      <li>Vous recevez un devis par WhatsApp ou par e-mail.</li>
       <li>Nous convenons d’un rendez-vous.</li>
     </ol>
   </section>
@@ -219,6 +223,7 @@
         <input id="moment" placeholder="Ex. mercredi vers 15h">
       </label>
 
+      <button class="btn whatsapp" type="button" id="wa">Envoyer par WhatsApp</button>
       <button class="btn">Préparer l’e-mail</button>
       <button class="btn" type="button" id="copier">Copier le message</button>
       <p id="etat" role="status"></p>
@@ -241,7 +246,9 @@
   <div class="in">
 
     <p>PHONE MASTER, Mouscron<br>
-    <a href="mailto:phonemaster.be@gmail.com">phonemaster.be@gmail.com</a></p>
+    <a href="mailto:phonemaster.be@gmail.com">phonemaster.be@gmail.com</a><br>
+    <a href="https://wa.me/32493306461">WhatsApp : +32 493 30 64 61</a><br>
+    <a href="https://www.instagram.com/phonemaster.be/" target="_blank" rel="noopener">Instagram : @phonemaster.be</a></p>
 
     <!--<p>N° d’entreprise (BCE) : [à compléter] · TVA : BE [à compléter]</p>-->
 
@@ -267,6 +274,12 @@ form.addEventListener('submit', e => {
   const sujet = 'Devis ' + v('panne') + ' – ' + v('modele') + ' – ' + v('nom');
   location.href = 'mailto:phonemaster.be@gmail.com?subject=' +
     encodeURIComponent(sujet) + '&body=' + encodeURIComponent(message());
+});
+
+// Envoie le formulaire rempli sur WhatsApp
+document.getElementById('wa').addEventListener('click', () => {
+  if (!form.reportValidity()) return;
+  window.open('https://wa.me/32493306461?text=' + encodeURIComponent(message()), '_blank', 'noopener');
 });
 
 // Pour ceux qui n'ont pas d'application e-mail configurée
