@@ -71,3 +71,26 @@ details p{padding-bottom:14px}
 /* Bouton WhatsApp flottant */
 .btn.flottant{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:10}
 footer{padding-bottom:96px}
+
+/* Menu fixe */
+.barre{position:sticky;top:0;z-index:20;background:var(--tapis);color:#fff;border-bottom:1px solid #3a4d63;padding:env(safe-area-inset-top,0px) 0 0}
+.barre nav{margin:0 auto;padding-top:10px;padding-bottom:10px}
+.barre .marque img{height:40px}
+.barre nav a{display:inline-block;padding:6px 0}
+.barre nav a:hover{color:#8cc4f0}
+section{scroll-margin-top:80px}
+
+/* En-tête */
+header{padding:48px 0 56px;background:radial-gradient(circle at 80% 30%,#34527a,var(--tapis) 60%)}
+.accueil{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.grand-logo{width:240px;max-width:35%;height:auto;border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+
+@media (max-width:600px){
+  .barre nav{flex-wrap:nowrap;flex-direction:column;gap:4px}
+  .barre nav span{display:flex;gap:14px;max-width:100%;overflow-x:auto;white-space:nowrap}
+  .barre nav a{margin:0}
+  header{padding:28px 0 40px}
+  .accueil{flex-direction:column-reverse;align-items:flex-start;gap:20px}
+  .grand-logo{width:120px;max-width:none}
+  section{scroll-margin-top:110px}
+}
