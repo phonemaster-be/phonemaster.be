@@ -94,3 +94,31 @@ header{padding:48px 0 56px;background:radial-gradient(circle at 80% 30%,#34527a,
   .grand-logo{width:120px;max-width:none}
   section{scroll-margin-top:110px}
 }
+
+/* THÈME NOIR ET ARGENT (couleurs et effets uniquement) */
+:root{--fond:#f4f4f5;--carte:#fff;--texte:#16181b;--tapis:#000;--cuivre:#dfe2e6;--ligne:#d4d7dc;--argent:#8d96a0}
+@media (prefers-color-scheme:dark){:root{--fond:#111214;--carte:#1a1c1f;--texte:#eef0f2;--ligne:#2e3237}}
+
+header{background:var(--tapis);border-bottom:1px solid #2e3237}
+.grand-logo{box-shadow:none}
+.barre{border-bottom-color:#2e3237}
+.barre nav a{text-decoration:none;border-bottom:2px solid transparent}
+.barre nav a:hover{color:#fff;border-bottom-color:#c9ced4}
+
+h2::after{content:"";display:block;width:48px;height:3px;margin-top:6px;background:var(--argent);border-radius:2px}
+#services dl div{border-top-color:var(--argent);border-radius:12px}
+.aujourdhui{box-shadow:inset 4px 0 var(--argent)}
+:focus-visible{outline-color:var(--argent)}
+form{border-radius:12px}
+
+.btn{border-radius:10px}
+.btn:not(.whatsapp){background:linear-gradient(180deg,#f4f5f7,#c9ced4)}
+.btn.flottant{border-radius:999px}
+.btn,#services dl div{transition:transform .2s,border-color .2s,filter .2s}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  #services dl div:hover{transform:translateY(-4px);border-color:var(--argent)}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn,#services dl div{transition:none}
+}
