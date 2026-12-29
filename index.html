@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -82,8 +83,10 @@
 
       <span>
         <a href="#services">Services</a>
+        <a href="#galerie">Photos</a>
         <a href="#horaires">Horaires</a>
         <a href="#tarifs">Tarifs</a>
+        <a href="#faq">FAQ</a>
         <a href="#devis">Devis</a>
       </span>
     </nav>
@@ -117,6 +120,52 @@
       <div><dt>Diagnostic</dt><dd>Recherche de la cause de la panne.</dd></div>
       <div><dt>Nettoyage de PlayStation</dt><dd>Dépoussiérage et entretien de votre console.</dd></div>
     </dl>
+  </section>
+
+  <!-- GALERIE AVANT / APRÈS -->
+  <section id="galerie">
+    <h2>Avant et après</h2>
+    <div class="paire">
+      <h3>Réparation 1</h3>
+      <div class="photos">
+        <figure>
+          <img src="images/avant1.jpg" alt="Réparation 1 : avant" onerror="this.closest('.paire').remove()">
+          <figcaption>Avant</figcaption>
+        </figure>
+        <figure>
+          <img src="images/apres1.jpg" alt="Réparation 1 : après" onerror="this.closest('.paire').remove()">
+          <figcaption>Après</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="paire">
+      <h3>Réparation 2</h3>
+      <div class="photos">
+        <figure>
+          <img src="images/avant2.jpg" alt="Réparation 2 : avant" onerror="this.closest('.paire').remove()">
+          <figcaption>Avant</figcaption>
+        </figure>
+        <figure>
+          <img src="images/apres2.jpg" alt="Réparation 2 : après" onerror="this.closest('.paire').remove()">
+          <figcaption>Après</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="paire">
+      <h3>Nettoyage PlayStation</h3>
+      <div class="photos">
+        <figure>
+          <img src="images/avant3.jpg" alt="Nettoyage PlayStation : avant" onerror="this.closest('.paire').remove()">
+          <figcaption>Avant</figcaption>
+        </figure>
+        <figure>
+          <img src="images/apres3.jpg" alt="Nettoyage PlayStation : après" onerror="this.closest('.paire').remove()">
+          <figcaption>Après</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- COMMENT ÇA MARCHE -->
@@ -182,6 +231,27 @@
     <h2>Tarifs</h2>
     <p>Toutes nos prestations sont sur devis, car le prix dépend du modèle.
     Les prix annoncés comprennent la TVA de 21 %.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Faut-il prendre rendez-vous ?</summary>
+      <p>Oui, l’accueil se fait uniquement sur rendez-vous.</p>
+    </details>
+    <details>
+      <summary>Combien coûte une réparation ?</summary>
+      <p>Le prix dépend du modèle et de la panne. Demandez un devis, TVA de 21 % comprise.</p>
+    </details>
+    <details>
+      <summary>Que faire avant de déposer mon appareil ?</summary>
+      <p>Si l’appareil fonctionne encore, faites une sauvegarde de vos données.</p>
+    </details>
+    <details>
+      <summary>Puis-je envoyer une photo de la casse ?</summary>
+      <p>Oui, joignez-la à votre conversation WhatsApp ou à votre e-mail.</p>
+    </details>
   </section>
 
   <!-- DEVIS -->
@@ -255,6 +325,8 @@
   </div>
 
 </footer>
+
+<a class="btn whatsapp flottant" href="https://wa.me/32493306461" target="_blank" rel="noopener">WhatsApp</a>
 
 <!-- SCRIPT FORMULAIRE -->
 <script>
